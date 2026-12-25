@@ -4,6 +4,9 @@ extends Node3D
 const REAL_DATA := "res://data/twin.json"
 const SAMPLE_DATA := "res://data/sample_twin.json"
 
+## Walls are cut at this height (metres) so you can look into the rooms. 0 keeps them whole.
+@export var cut_walls_at := 1.1
+
 var data: TwinData
 var nodes := {}  # code -> Node
 var lit := []  # codes highlighted now
@@ -18,6 +21,14 @@ func _ready() -> void:
 	glow.albedo_color = Color(1.0, 0.72, 0.0, 0.55)
 	glow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	if cut_walls_at > 0:
+		for holder in find_children("Walls", "Node3D", true, false) + find_children("Shaft", "Node3D", true, false):
+			for part in TwinPlaces.parts(holder):
+				if part is MeshInstance3D and part.mesh is BoxMesh and part.mesh.size.y > cut_walls_at:
+					part.scale.y = cut_walls_at / part.mesh.size.y
+					part.position.y = cut_walls_at / 2 if part.position.y <= part.mesh.size.y / 2 + 0.01 else part.position.y
+				if String(part.name).begins_with("Above"):
+					part.visible = false
 	data = TwinData.load_file(REAL_DATA if FileAccess.file_exists(REAL_DATA) else SAMPLE_DATA)
 	nodes = TwinPlaces.index(self, data.places)
 	for code in nodes:

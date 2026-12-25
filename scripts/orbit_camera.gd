@@ -4,8 +4,8 @@ extends Camera3D
 
 @export var target := Vector3(0, 1, 0)
 @export var distance := 6.0
-var yaw := 0.6
-var pitch := -0.4
+var yaw := 0.35
+var pitch := -0.8
 
 
 func _ready() -> void:

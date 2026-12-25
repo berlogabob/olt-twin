@@ -1,22 +1,14 @@
 [gd_scene format=3]
 
-[ext_resource type="Material" path="res://materials/floor.tres" id="1_isbys"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/lab_shell.tscn" id="1_isbys"]
 [ext_resource type="PackedScene" path="res://scenes/storage/demo_cabinet.tscn" id="2_yfl6k"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_apvhl"]
-material = ExtResource("1_isbys")
-size = Vector3(8, 0.1, 6)
+[node name="Lab" type="Node3D" unique_id=788044129]
 
-[node name="LEJ" type="Node3D" unique_id=1742095237]
+[node name="LEJ" type="Node3D" parent="." unique_id=408935959 instance=ExtResource("1_isbys")]
 
-[node name="Floor" type="MeshInstance3D" parent="." unique_id=1095557042]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
-mesh = SubResource("BoxMesh_apvhl")
+[node name="ARM1" type="Node3D" parent="." unique_id=180669453 instance=ExtResource("2_yfl6k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, 2.35)
 
-[node name="STORE" type="Node3D" parent="." unique_id=613324215]
-
-[node name="ARM1" type="Node3D" parent="STORE" unique_id=180669453 instance=ExtResource("2_yfl6k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, -1)
-
-[node name="ARM2" type="Node3D" parent="STORE" unique_id=1973436078 instance=ExtResource("2_yfl6k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -1)
+[node name="ARM2" type="Node3D" parent="." unique_id=1547651636 instance=ExtResource("2_yfl6k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, 0, 2.35)

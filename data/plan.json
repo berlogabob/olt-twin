@@ -1,0 +1,33 @@
+{
+  "about": "All sizes in metres. After you measure one, type the real number in m and change measured to true. Then run: godot --headless --path . -s tools/build_plan.gd",
+  "counts": {"lab_cabinets": 5},
+  "sizes": {
+    "width": {"m": 7.0, "measured": false, "what": "Inner width of the building, long wall to long wall"},
+    "tech_lab_length": {"m": 14.0, "measured": false, "what": "Tech Lab: end wall to the wall of the technician room"},
+    "block_length": {"m": 4.5, "measured": false, "what": "Technician room + storage block: length along the building"},
+    "block_depth": {"m": 5.0, "measured": false, "what": "Block: depth from the long wall into the room (the rest is the free passage)"},
+    "phc_length": {"m": 14.0, "measured": false, "what": "Physical Computing room: block wall to its end wall"},
+    "booth_length": {"m": 1.8, "measured": false, "what": "Technician room: size along the building"},
+    "shaft_depth": {"m": 1.8, "measured": false, "what": "Closed square beside the storage (crossed in the sketch): depth from the long wall"},
+    "wall_height": {"m": 3.0, "measured": false, "what": "Ceiling height"},
+    "wall_thickness": {"m": 0.15, "measured": false, "what": "Thickness of the inner walls"},
+    "door_height": {"m": 2.1, "measured": false, "what": "Door height"},
+    "lab_door_from_block": {"m": 6.8, "measured": false, "what": "Tech Lab doors: from the block wall to the near edge of the door"},
+    "lab_door_width": {"m": 1.8, "measured": false, "what": "Tech Lab doors: width (one on each long wall)"},
+    "phc_door_from_block": {"m": 0.5, "measured": false, "what": "Physical Computing doors: from the block wall to the near edge of the door"},
+    "phc_door_width": {"m": 1.5, "measured": false, "what": "Physical Computing doors: width (one on each long wall)"},
+    "small_door_width": {"m": 0.9, "measured": false, "what": "Doors of the technician room and of the storage"},
+    "lab_cabinets_from_block": {"m": 1.6, "measured": false, "what": "Tech Lab cabinet row: gap from the block wall to the first cabinet"},
+    "lab_cabinet_width": {"m": 1.0, "measured": false, "what": "Tech Lab cabinet row: width of one cabinet"},
+    "lab_cabinet_depth": {"m": 0.6, "measured": false, "what": "Tech Lab cabinet row: depth"},
+    "lab_cabinet_height": {"m": 2.0, "measured": false, "what": "Tech Lab cabinet row: height"},
+    "counter_length": {"m": 6.8, "measured": false, "what": "Tech Lab: long block on the other long wall, length from the block wall"},
+    "counter_depth": {"m": 0.9, "measured": false, "what": "Tech Lab: long block, depth"},
+    "counter_cabinet_length": {"m": 2.4, "measured": false, "what": "Tech Lab: hatched part of the long block, next to the block wall"},
+    "board_from_block": {"m": 9.2, "measured": false, "what": "Tech Lab: board on the cabinet wall, from the block wall to its near edge"},
+    "board_length": {"m": 3.1, "measured": false, "what": "Tech Lab: board, length"},
+    "end_strip_depth": {"m": 0.95, "measured": false, "what": "Tech Lab: strip at the end wall (the line across the room)"},
+    "storage_shelf_depth": {"m": 0.6, "measured": false, "what": "Storage: depth of the shelves"},
+    "booth_cabinet_depth": {"m": 0.8, "measured": false, "what": "Technician room: depth of the cabinet on the long wall"}
+  }
+}
