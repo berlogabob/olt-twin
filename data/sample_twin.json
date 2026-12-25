@@ -2,6 +2,9 @@
   "generated_at": "2026-12-25T12:00:00Z",
   "places": [
     {"code": "LEJ", "name": "Tech Lab (zone)", "parent": null, "kind": "room"},
+    {"code": "LAB", "name": "Tech Lab", "parent": "LEJ", "kind": "room"},
+    {"code": "PHC", "name": "Physical Computing", "parent": "LEJ", "kind": "room"},
+    {"code": "BOOTH", "name": "Technician room", "parent": "LEJ", "kind": "room"},
     {"code": "STORE", "name": "Main storage", "parent": "LEJ", "kind": "room"},
     {"code": "ARM1", "name": "Cabinet 1", "parent": "STORE", "kind": "storage"},
     {"code": "ARM1-A1", "name": "Cabinet 1, cell A1", "parent": "ARM1", "kind": "storage"},

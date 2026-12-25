@@ -19,10 +19,23 @@ Runs today with a demo cabinet and made-up data. Replace the demo with your mode
 | `textures/`, `materials/` | Shared pictures and Godot materials | Keep textures small (1024 px is plenty here) |
 | `scenes/` | Godot scenes | `scenes/storage` one scene per furniture type, `scenes/rooms` one per room, `scenes/campus` the floor, `scenes/main.tscn` the app |
 | `scripts/` | GDScript | |
-| `data/` | `sample_twin.json` (made up, in git), `twin.json` (real, never in git) | |
+| `data/` | `plan.json` (room sizes), `sample_twin.json` (made up, in git), `twin.json` (real, never in git) | |
 | `tests/` | `check.gd` | |
+| `tools/` | `build_plan.gd`, `plan_picture.gd` | Run from a terminal |
+| `docs/` | `measure.md` | Written by `build_plan.gd` |
 
 Names: lower case with underscores for files and folders (`cabinet_2door.blend`, `cabinet_2door.glb`, `cabinet_2door.tscn`). Capitals only for place codes on nodes.
+
+## The lab plan comes from numbers
+
+The rooms (Tech Lab, technician room, main storage, Physical Computing) are built by code from `data/plan.json`. Every size is one line there, marked as an estimate until you measure it.
+
+1. Open [docs/measure.md](docs/measure.md): the list of what to measure, with numbers.
+2. `godot --path . --resolution 2200x720 -s tools/plan_picture.gd` saves `build/plan.png`, the plan from above with the same numbers (orange = estimate, green = measured).
+3. Type a real size into `data/plan.json`, set `"measured": true`.
+4. `godot --headless --path . -s tools/build_plan.gd` rebuilds `scenes/rooms/lab_shell.tscn` and the list.
+
+Where the rooms sit is in `scripts/lab_plan.gd`. The furniture there is plain boxes; your models replace them in `scenes/rooms/lab.tscn`, which holds the shell plus everything placed by hand.
 
 ## How a shelf cell is linked to an item
 
