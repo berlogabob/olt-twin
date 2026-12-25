@@ -14,6 +14,10 @@ config/icon="res://icon.svg"
 
 import/blender/enabled=false
 
+[twin]
+
+data_url=""
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
