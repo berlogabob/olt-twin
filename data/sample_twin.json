@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T12:00:00Z",
+  "generated_at": "2026-12-25T12:00:00Z",
   "places": [
     {"code": "LEJ", "name": "Tech Lab (zone)", "parent": null, "kind": "room"},
     {"code": "STORE", "name": "Main storage", "parent": "LEJ", "kind": "room"},
@@ -12,18 +12,23 @@
     {"code": "ARM1-B3", "name": "Cabinet 1, cell B3", "parent": "ARM1", "kind": "storage"},
     {"code": "ARM2", "name": "Cabinet 2", "parent": "STORE", "kind": "storage"},
     {"code": "ARM2-A1", "name": "Cabinet 2, cell A1", "parent": "ARM2", "kind": "storage"},
+    {"code": "ARM2-A2", "name": "Cabinet 2, cell A2", "parent": "ARM2", "kind": "storage"},
+    {"code": "ARM2-A3", "name": "Cabinet 2, cell A3", "parent": "ARM2", "kind": "storage"},
+    {"code": "ARM2-B1", "name": "Cabinet 2, cell B1", "parent": "ARM2", "kind": "storage"},
     {"code": "ARM2-B2", "name": "Cabinet 2, cell B2", "parent": "ARM2", "kind": "storage"},
+    {"code": "ARM2-B3", "name": "Cabinet 2, cell B3", "parent": "ARM2", "kind": "storage"},
     {"code": "ARM9", "name": "Cabinet 9 (not modelled yet)", "parent": "STORE", "kind": "storage"}
   ],
   "stock": [
-    {"place": "ARM1-A2", "item": "HDMI cable", "qty": 6},
-    {"place": "ARM1-A2", "item": "Ethernet cable", "qty": 12},
-    {"place": "ARM1-B1", "item": "Arduino starter kit", "qty": 4},
-    {"place": "ARM2-A1", "item": "HDMI cable", "qty": 2},
-    {"place": "ARM2-B2", "item": "Soldering iron", "qty": 3}
+    {"place": "ARM1-A2", "item": 101, "name": "HDMI cable", "qty": 6},
+    {"place": "ARM1-A2", "item": 102, "name": "Ethernet cable", "qty": 12},
+    {"place": "ARM1-B1", "item": 103, "name": "Arduino starter kit", "qty": 4},
+    {"place": "ARM2-A1", "item": 101, "name": "HDMI cable", "qty": 2},
+    {"place": "ARM2-B2", "item": 104, "name": "Soldering iron", "qty": 3}
   ],
-  "assets": [
-    {"place": "ARM1-B3", "item": "VR headset", "tag": "TL-0001"},
-    {"place": "ARM2-B2", "item": "Multimeter", "tag": "TL-0002"}
-  ]
+  "units": [
+    {"tag": "TL-0001", "item": 105, "name": "VR headset", "place": "ARM1-B3", "condition": "ok"},
+    {"tag": "TL-0002", "item": 106, "name": "Multimeter", "place": "ARM2-B2", "condition": "ok"}
+  ],
+  "loans": []
 }

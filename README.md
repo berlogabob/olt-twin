@@ -8,7 +8,7 @@ Runs today with a demo cabinet and made-up data. Replace the demo with your mode
 
 1. Install [Godot 4.8](https://godotengine.org/download) (standard build, not .NET), Blender, and Git LFS (`brew install git-lfs`, then `git lfs install` once per machine).
 2. Clone, open the folder in Godot, press Play.
-3. Check from a terminal: `godot --headless --path . -s tests/check.gd` lists the places that have no 3D node yet.
+3. Check from a terminal: `godot --headless --path . -s tests/check.gd` lists the places that have no 3D node yet and the nodes whose code is no place. It also rewrites `data/scene_codes.txt`, the list of all codes in the scene; commit it with the scene.
 
 ## Folders
 
@@ -36,8 +36,9 @@ The item side stays in OpenLabTwin. A movement puts an item in a place; the twin
 
 Cell codes: a letter for the column from the left, a number for the row from the top, `A1` top left (the same rule as the video wall). Each cell must exist as a place in the office app (Places) with that code before items can be put in it.
 
-Three things to know:
+Four things to know:
 
+- Capitals, digits and dashes are for place codes only. Every other node gets a name with a small letter in it (`Body`, `Shelf1`, `Floor`), and the check then tells you about a code that is misspelt or not in the office yet.
 - A cell is a simple box that fills the cell's space, as an object named `A2` with a material named `slot`. The twin hides slot boxes and shows them only when lit. A place without a slot box (a plastic box, a whole cabinet) lights up as it is.
 - Godot reads some name endings as commands, so a node name must not end in `-col`, `-convcol`, `-colonly`, `-convcolonly`, `-occ`, `-occonly`, `-navmesh`, `-vehicle`, `-wheel`, `-rigid`, `-noimp`, `-loop` or `-cycle` (capitals too).
 - Blender renames a second object with the same name to `A2.001`. Keep each cabinet type in its own `.blend` or collection so names stay clean.
@@ -64,18 +65,19 @@ Build order that keeps things small: furniture types first (one cabinet, one rac
 
 ## Data file
 
-`data/twin.json`, written by the lab node from the storage data (next step, see below). Until it exists the twin reads `data/sample_twin.json`.
+`data/twin.json`, written by the lab node from the storage data only when something changed (openlabtwin, next step). Until it exists the twin reads `data/sample_twin.json`.
 
 ```json
 {
-  "generated": "2026-12-25T12:00:00Z",
+  "generated_at": "2026-12-25T12:00:00Z",
   "places": [{"code": "ARM1-A2", "name": "Cabinet 1, cell A2", "parent": "ARM1", "kind": "storage"}],
-  "stock":  [{"place": "ARM1-A2", "item": "HDMI cable", "qty": 6}],
-  "assets": [{"place": "ARM1-A2", "item": "VR headset", "tag": "TL-0001"}]
+  "stock":  [{"place": "ARM1-A2", "item": 101, "name": "HDMI cable", "qty": 6}],
+  "units":  [{"tag": "TL-0001", "item": 104, "name": "VR headset", "place": "ARM1-A2", "condition": "ok"}],
+  "loans":  []
 }
 ```
 
-No names of people: an item that is out on loan is simply not in a place. Real storage data is for staff only, so `twin.json` is never committed.
+No names of people. Real storage data is for staff only, so `twin.json` is never committed and is served on the lab network only.
 
 ## Next
 
