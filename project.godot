@@ -1,0 +1,20 @@
+; Engine configuration file. Edit it from Project > Project Settings in the editor.
+
+config_version=5
+
+[application]
+
+config/name="OpenLabTwin 3D"
+config/description="3D twin of the Tech Lab storage. Reads place codes and stock from OpenLabTwin."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[filesystem]
+
+import/blender/enabled=false
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

@@ -1,0 +1,21 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Get Godot 4.8
+        run: |
+          curl -sSL -o godot.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q godot.zip -d "$RUNNER_TEMP"
+      - name: Import and check places
+        run: |
+          G="$RUNNER_TEMP/Godot_v4.8-stable_linux.x86_64"
+          "$G" --headless --path . --import
+          "$G" --headless --path . -s tests/check.gd

@@ -1,0 +1,16 @@
+# Godot 4: the cache is rebuilt on every machine
+.godot/
+*.translation
+/android/
+
+# Exported builds
+/build/
+
+# Real storage data is staff-only: only the made-up sample is committed
+/data/twin.json
+
+# Blender backups and system files
+*.blend1
+*.blend2
+.DS_Store
+Thumbs.db

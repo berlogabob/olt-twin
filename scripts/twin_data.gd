@@ -1,0 +1,86 @@
+class_name TwinData
+extends RefCounted
+## The storage data the twin shows: places, and what lies in each place.
+## Format: docs in README.md, "Data file".
+
+var generated := ""
+var places := {}  # code -> {code, name, parent, kind}
+var contents := {}  # code -> Array of {item, qty, tag}
+
+
+static func load_file(path: String) -> TwinData:
+	var data := TwinData.new()
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if typeof(parsed) != TYPE_DICTIONARY:
+		push_error("Cannot read %s" % path)
+		return data
+	data.generated = str(parsed.get("generated", ""))
+	for place in parsed.get("places", []):
+		data.places[place["code"]] = place
+	for row in parsed.get("stock", []):
+		data._add(row["place"], {"item": row["item"], "qty": int(row.get("qty", 1)), "tag": ""})
+	for row in parsed.get("assets", []):
+		data._add(row["place"], {"item": row["item"], "qty": 1, "tag": str(row.get("tag", ""))})
+	return data
+
+
+func _add(code: String, entry: Dictionary) -> void:
+	if not contents.has(code):
+		contents[code] = []
+	contents[code].append(entry)
+
+
+## Codes of the places that hold an item whose name or tag contains the text.
+func find(text: String) -> Array:
+	var found := []
+	var needle := text.strip_edges().to_lower()
+	if needle.is_empty():
+		return found
+	for code in contents:
+		for entry in contents[code]:
+			if needle in entry["item"].to_lower() or needle in entry["tag"].to_lower():
+				found.append(code)
+				break
+	return found
+
+
+## "Tech Lab > Main storage > Cabinet 1 > cell A2"
+func path_of(code: String) -> String:
+	var names := []
+	var at = code
+	while at != null and places.has(at) and names.size() < 20:
+		names.push_front(places[at]["name"])
+		at = places[at].get("parent")
+	return " > ".join(names)
+
+
+## Number of units in a place and in everything inside it.
+func total(code: String) -> int:
+	var sum := 0
+	for entry in contents.get(code, []):
+		sum += entry["qty"]
+	for other in places:
+		if places[other].get("parent") == code:
+			sum += total(other)
+	return sum
+
+
+## How many places lie above this one.
+func depth(code: String) -> int:
+	var n := 0
+	var at = places.get(code, {}).get("parent")
+	while at != null and places.has(at) and n < 20:
+		n += 1
+		at = places[at].get("parent")
+	return n
+
+
+func is_inside(code: String, ancestor: String) -> bool:
+	var at = places.get(code, {}).get("parent")
+	var n := 0
+	while at != null and n < 20:
+		if at == ancestor:
+			return true
+		at = places.get(at, {}).get("parent")
+		n += 1
+	return false
