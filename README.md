@@ -78,7 +78,11 @@ Build order that keeps things small: furniture types first (one cabinet, one rac
 
 ## Data file
 
-`data/twin.json`, written by the lab node from the storage data only when something changed (openlabtwin, next step). Until it exists the twin reads `data/sample_twin.json`.
+The lab node writes `twin.json` from the storage data (openlabtwin `scripts/twin.py`) and serves it on the lab network. The twin takes its data from the first of these that exists:
+
+1. The address in Project Settings > `twin/data_url`, or `-- --data-url=http://192.168.1.131/twin/twin.json` on the command line. It is read at start and every 5 minutes; if the node can't be reached the twin keeps what it shows.
+2. `data/twin.json`, a copy you saved by hand.
+3. `data/sample_twin.json`, made up.
 
 ```json
 {
@@ -94,7 +98,6 @@ No names of people. Real storage data is for staff only, so `twin.json` is never
 
 ## Next
 
-1. openlabtwin: a script on the lab node writes `twin.json` from its mirror (places, `stock`, `asset_place`), like `tv.json`; no extra Supabase requests.
-2. Load `twin.json` from the node's address, refresh every few minutes.
-3. Your models: furniture types, the lab, then the campus first floor.
-4. Web export, so the office app can link to a place (`?place=ARM1-A2`) and the video wall can show the twin.
+1. Start the twin feed on the lab node (openlabtwin `docs/edge-node.md`, "Twin feed") and set `twin/data_url`.
+2. Your models: furniture types, the lab, then the campus first floor.
+3. Web export served by the node, so the office app can link to a place (`?place=ARM1-A2`) and the video wall can show the twin.

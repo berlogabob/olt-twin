@@ -4,16 +4,23 @@ extends RefCounted
 ## Format: docs in README.md, "Data file".
 
 var generated := ""
+var stamp := ""  # changes when the data changed
 var places := {}  # code -> {code, name, parent, kind}
 var contents := {}  # code -> Array of {item, qty, tag}
 
 
 static func load_file(path: String) -> TwinData:
+	return from_text(FileAccess.get_file_as_string(path))
+
+
+## Returns empty data (no places) when the text is not a twin file.
+static func from_text(text: String) -> TwinData:
 	var data := TwinData.new()
-	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if typeof(parsed) != TYPE_DICTIONARY:
-		push_error("Cannot read %s" % path)
+	var parsed = JSON.parse_string(text)
+	if typeof(parsed) != TYPE_DICTIONARY or not parsed.has("places"):
+		push_warning("Not a twin data file")
 		return data
+	data.stamp = str(parsed.get("stamp", parsed.get("generated_at", "")))
 	data.generated = str(parsed.get("generated_at", ""))
 	for place in parsed.get("places", []):
 		if not place.has("name"):
