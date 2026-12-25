@@ -10,8 +10,8 @@ var lit := []  # codes highlighted now
 var glow := StandardMaterial3D.new()
 
 @onready var camera: Camera3D = $Camera
-@onready var search: LineEdit = $UI/Panel/Box/Search
-@onready var info: Label = $UI/Panel/Box/Info
+@onready var search: LineEdit = $Hud/Panel/Box/Search
+@onready var info: Label = $Hud/Panel/Box/Info
 
 
 func _ready() -> void:
@@ -29,6 +29,9 @@ func _ready() -> void:
 	print("Twin: %d of %d places have a 3D node." % [nodes.size(), data.places.size()])
 	if not missing.is_empty():
 		print("No 3D node yet: ", ", ".join(missing))
+	var unknown := TwinPlaces.unknown(self, data.places)
+	if not unknown.is_empty():
+		print("Node names that are no place code: ", ", ".join(unknown))
 	search.text_changed.connect(_on_search)
 	info.text = "Type an item, or click a place.\n%d places in 3D. Data: %s" % [nodes.size(), data.generated]
 

@@ -14,14 +14,21 @@ static func load_file(path: String) -> TwinData:
 	if typeof(parsed) != TYPE_DICTIONARY:
 		push_error("Cannot read %s" % path)
 		return data
-	data.generated = str(parsed.get("generated", ""))
+	data.generated = str(parsed.get("generated_at", ""))
 	for place in parsed.get("places", []):
+		if not place.has("name"):
+			place["name"] = place["code"]
 		data.places[place["code"]] = place
 	for row in parsed.get("stock", []):
-		data._add(row["place"], {"item": row["item"], "qty": int(row.get("qty", 1)), "tag": ""})
-	for row in parsed.get("assets", []):
-		data._add(row["place"], {"item": row["item"], "qty": 1, "tag": str(row.get("tag", ""))})
+		data._add(row["place"], {"item": _label(row), "qty": int(row.get("qty", 1)), "tag": ""})
+	for row in parsed.get("units", []):
+		if row.get("place") != null:
+			data._add(row["place"], {"item": _label(row), "qty": 1, "tag": str(row.get("tag", ""))})
 	return data
+
+
+static func _label(row: Dictionary) -> String:
+	return str(row.get("name", row.get("item", "?")))
 
 
 func _add(code: String, entry: Dictionary) -> void:
